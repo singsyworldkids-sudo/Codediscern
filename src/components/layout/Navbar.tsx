@@ -1,8 +1,9 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ShieldCheck } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 const LINKS = [
@@ -32,8 +33,8 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center group-hover:bg-[#C8FF00]/20 transition-colors">
-            <ShieldCheck size={16} className="text-[#C8FF00]" />
+          <div className="w-9 h-9 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center overflow-hidden group-hover:shadow-[0_0_20px_rgba(200,255,0,0.3)] transition-shadow">
+            <Image src="/logo.png" alt="CodeDiscern" width={36} height={36} className="object-contain" priority />
           </div>
           <span className="font-display font-bold text-lg tracking-tight text-white">
             Code<span className="text-[#C8FF00]">Discern</span>

@@ -2,8 +2,9 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ShieldCheck, Mail, Lock, Loader2, ArrowRight, User } from 'lucide-react'
+import { Mail, Lock, Loader2, ArrowRight, User } from 'lucide-react'
 import { createSupabaseClient } from '@/lib/supabase'
 import { Button } from '@/components/ui/Button'
 import { SocialAuthButtons } from '@/components/auth/SocialAuthButtons'
@@ -165,8 +166,8 @@ export function AuthLayout({ children, title, subtitle }: { children: React.Reac
         className="w-full max-w-md relative z-10"
       >
         <Link href="/" className="flex items-center justify-center gap-2 mb-8">
-          <div className="w-9 h-9 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center">
-            <ShieldCheck size={18} className="text-[#C8FF00]" />
+          <div className="w-10 h-10 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center overflow-hidden">
+            <Image src="/logo.png" alt="CodeDiscern" width={40} height={40} className="object-contain" />
           </div>
           <span className="font-display font-bold text-xl tracking-tight text-white">
             Code<span className="text-[#C8FF00]">Discern</span>

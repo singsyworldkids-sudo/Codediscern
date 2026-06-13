@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import {
   ShieldCheck,
@@ -105,8 +106,8 @@ export default function DashboardPage() {
       <nav className="border-b border-white/5 bg-[#050505]/80 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(200,255,0,0.3)] transition-shadow">
-              <ShieldCheck size={16} className="text-[#C8FF00]" />
+            <div className="w-9 h-9 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center overflow-hidden group-hover:shadow-[0_0_20px_rgba(200,255,0,0.3)] transition-shadow">
+              <Image src="/logo.png" alt="CodeDiscern" width={36} height={36} className="object-contain" />
             </div>
             <span className="font-display font-bold text-lg tracking-tight text-white">
               Code<span className="text-[#C8FF00]">Discern</span>

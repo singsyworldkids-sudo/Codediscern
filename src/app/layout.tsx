@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     'Paste your AI-generated code. Get a ruthless security audit, optimized refactor, and gamified Discernment Scorecard in seconds.',
   keywords: ['AI code audit', 'code security', 'code review', 'AI coding tools'],
+  manifest: '/site.webmanifest',
   openGraph: {
     title: 'CodeDiscern — AI Code Discernment Engine',
     description: 'Stop trusting AI code blindly. Audit it.',

@@ -2,8 +2,9 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ShieldCheck, LogOut, Loader2, User, Mail, CreditCard, Check, ArrowLeft } from 'lucide-react'
+import { LogOut, Loader2, User, Mail, CreditCard, Check, ArrowLeft } from 'lucide-react'
 import { createSupabaseClient } from '@/lib/supabase'
 import { Button } from '@/components/ui/Button'
 import { TiltCard } from '@/components/ui/TiltCard'
@@ -80,8 +81,8 @@ export default function SettingsPage() {
             <span className="text-sm">Dashboard</span>
           </Link>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center">
-              <ShieldCheck size={16} className="text-[#C8FF00]" />
+            <div className="w-8 h-8 rounded-lg bg-[#C8FF00]/10 border border-[#C8FF00]/20 flex items-center justify-center overflow-hidden">
+              <Image src="/logo.png" alt="CodeDiscern" width={32} height={32} className="object-contain" />
             </div>
             <span className="font-display font-bold text-lg tracking-tight text-white">
               Code<span className="text-[#C8FF00]">Discern</span>
