@@ -79,6 +79,20 @@ create trigger on_auth_user_created
   for each row execute procedure public.handle_new_user();
 
 -- ============================================
+-- Function: increment a user's audits_used counter
+-- ============================================
+
+create or replace function public.increment_audits_used(uid uuid)
+returns void as $$
+begin
+  update public.profiles
+  set audits_used = audits_used + 1,
+      updated_at = now()
+  where id = uid;
+end;
+$$ language plpgsql security definer;
+
+-- ============================================
 -- Indexes
 -- ============================================
 

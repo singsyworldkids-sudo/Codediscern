@@ -2,47 +2,72 @@
 import { useEffect, useState, useRef } from 'react'
 import { useInView } from 'framer-motion'
 
-export function ScoreRing({ score, label, color }: { score: number; label: string; color: string }) {
-  const r = 36
+export function ScoreRing({
+  score,
+  label,
+  color,
+  size = 88,
+}: {
+  score: number
+  label: string
+  color: string
+  size?: number
+}) {
+  const r = size * 0.41
   const circ = 2 * Math.PI * r
   const [anim, setAnim] = useState(0)
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-50px' })
+  const inView = useInView(ref, { once: true, margin: '-30px' })
 
   useEffect(() => {
-    if (inView) {
-      const t = setTimeout(() => setAnim(score), 200)
-      return () => clearTimeout(t)
-    }
+    if (!inView) return
+    const t = setTimeout(() => setAnim(score), 150)
+    return () => clearTimeout(t)
   }, [inView, score])
 
   const dash = circ - (anim / 100) * circ
+  const label2 =
+    score >= 86 ? 'Excellent' :
+    score >= 71 ? 'Good' :
+    score >= 51 ? 'Fair' :
+    score >= 26 ? 'Poor' : 'Critical'
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-1">
-      <div className="relative w-[88px] h-[88px]">
-        <svg width="88" height="88" className="-rotate-90 absolute inset-0">
-          <circle cx="44" cy="44" r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="5" />
+    <div ref={ref} className="flex flex-col items-center gap-2">
+      <div className="relative" style={{ width: size, height: size }}>
+        {/* Background glow */}
+        <div
+          className="absolute inset-0 rounded-full opacity-0 hover:opacity-20 transition-opacity duration-500 blur-xl"
+          style={{ background: color }}
+        />
+        <svg width={size} height={size} className="-rotate-90 relative z-10">
+          {/* Track */}
           <circle
-            cx="44"
-            cy="44"
-            r={r}
-            fill="none"
-            stroke={color}
-            strokeWidth="5"
+            cx={size / 2} cy={size / 2} r={r}
+            fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="5"
+          />
+          {/* Progress */}
+          <circle
+            cx={size / 2} cy={size / 2} r={r}
+            fill="none" stroke={color} strokeWidth="5"
             strokeDasharray={circ}
             strokeDashoffset={dash}
             strokeLinecap="round"
-            style={{ transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)' }}
+            style={{ transition: 'stroke-dashoffset 1.3s cubic-bezier(0.4,0,0.2,1)' }}
           />
         </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-xl font-bold font-mono" style={{ color }}>
-            {anim}%
+        {/* Center text */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center z-20">
+          <span className="text-lg font-bold font-mono leading-none" style={{ color }}>
+            {anim}
           </span>
+          <span className="text-[8px] text-neutral-600 uppercase tracking-widest mt-0.5">%</span>
         </div>
       </div>
-      <span className="text-[10px] uppercase tracking-widest text-neutral-400 mt-1">{label}</span>
+      <div className="text-center">
+        <div className="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">{label}</div>
+        <div className="text-[9px] uppercase tracking-widest mt-0.5" style={{ color, opacity: 0.7 }}>{label2}</div>
+      </div>
     </div>
   )
 }
